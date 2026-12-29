@@ -1,0 +1,34 @@
+# Integrated-LoRA v2 — Local Serving, Eval & Smoke-Test Lockfile (RTX 5060 sm_120)
+# Install CUDA PyTorch (cu128) first:
+#   uv pip install torch --index-url https://download.pytorch.org/whl/cu128
+# No flash-linear-attention or liger-kernel required for local serving determinism.
+transformers==5.27.1
+peft==0.22.0
+trl==1.20.0
+accelerate>=1.3.0
+huggingface_hub>=0.28.0
+datasets>=3.2.0
+safetensors>=0.5.0
+sentencepiece>=0.2.0
+
+# CPU Multilingual Router
+scikit-learn>=1.6.0
+joblib>=1.4.0
+numpy>=1.26.0
+
+# Evaluation Metrics
+sacrebleu>=2.5.0
+rouge-score>=0.1.2
+bert-score>=0.3.13
+nltk>=3.9.0
+
+# Backend API, Validation & Config
+fastapi>=0.115.0
+uvicorn[standard]>=0.34.0
+pydantic>=2.10.0
+pyyaml>=6.0.2
+
+# Testing
+pytest>=8.3.0
+pytest-asyncio>=0.24.0
+httpx>=0.28.0

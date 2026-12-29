@@ -1,0 +1,55 @@
+# Milestone 4 (`fncall`) Approved Training Configuration
+# Cross-adapter LoRA rank and target-module policy locked for M4-M7 per PRD v4.2 §2.2.
+
+task: fncall
+base_model_id: Qwen/Qwen3.5-0.8B
+base_revision: 2fc06364715b967f1860aea9cf38778875588b17
+precision: bfloat16
+enable_thinking: false
+seed: 42
+
+# Cross-adapter LoRA policy (shared across M4-M7)
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: none
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - in_proj_qkv
+    - in_proj_z
+    - in_proj_b
+    - in_proj_a
+    - out_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+data:
+  train_path: data/v2/fncall/train.jsonl
+  val_path: data/v2/fncall/val.jsonl
+  split_manifest: configs/splits/fncall_v2_splits.json
+  max_seq_len: 2048
+
+training:
+  epochs: 1
+  micro_batch_size: 1
+  val_batch_size: 1
+  gradient_accumulation_steps: 16
+  gradient_checkpointing: true
+  optimizer: adamw_torch
+  learning_rate: 2.0e-4
+  lr_scheduler: cosine
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  eval_every_steps: 150
+  log_every_steps: 10
+
+outputs:
+  adapter_dir: adapters/fncall
+  run_dir: runs/fncall
+  smoke_run_dir: runs/fncall_smoke

@@ -1,0 +1,75 @@
+{
+  "task": "summarize",
+  "version": "v2.1",
+  "generated_by": "scripts/data/prep_summarize_v21.py",
+  "generated_at_utc": "2026-12-19T14:47:25.666561+00:00",
+  "seed": 42,
+  "thresholds": {
+    "dialogsum_8gram_containment": 0.15,
+    "meetingbank_8gram_containment": 0.4,
+    "ami_cluster_5gram_overlap": 0.5,
+    "ami_train_variants_per_cluster": 2
+  },
+  "drops": {
+    "dialogsum": {
+      "train_internal_dup_src": 642,
+      "train_shingle_vs_test": 26,
+      "train_shingle_vs_val": 135,
+      "val_internal_dup_src": 2,
+      "val_shingle_vs_test": 7
+    },
+    "meetingbank": {
+      "train_exact_ref_vs_test": 29,
+      "train_exact_ref_vs_val": 11,
+      "train_shingle_vs_test": 7,
+      "train_shingle_vs_val": 2,
+      "val_exact_ref_vs_test": 4,
+      "val_shingle_vs_test": 1
+    }
+  },
+  "ami_verification": {
+    "total_clusters": 138,
+    "train_clusters": 98,
+    "val_clusters": 20,
+    "test_clusters": 20,
+    "max_cross_split_5gram_overlap": {
+      "train_vs_val": 0.0098,
+      "train_vs_test": 0.0,
+      "val_vs_test": 0.0
+    }
+  },
+  "splits": {
+    "train_v21": {
+      "path": "data/v2/summarize/train_v21.jsonl",
+      "sha256": "2748c798851168e485e4d52d17e85927082354e932a118dcefcfd13f83996634",
+      "total": 16923,
+      "by_domain": {
+        "ami": 196,
+        "dialogsum": 11623,
+        "meetingbank": 5104
+      }
+    },
+    "val_v21": {
+      "path": "data/v2/summarize/val_v21.jsonl",
+      "sha256": "16d6246bd4832a61f6aced3e3ef3c4a1fcb4ac00ec74895f9caada0ed77295c5",
+      "total": 1355,
+      "by_domain": {
+        "ami": 20,
+        "dialogsum": 485,
+        "meetingbank": 850
+      }
+    },
+    "test_ami_v21": {
+      "path": "data/v2/summarize/test_ami_v21.jsonl",
+      "sha256": "1ad2c019334019445146b329efb8896b6eb6cd7c7018d120e7abfdfb9b9fdb19",
+      "total": 20,
+      "by_domain": {
+        "ami": 20
+      }
+    }
+  },
+  "frozen_benchmarks_untouched": {
+    "test_dialogsum": 1500,
+    "test_meetingbank": 859
+  }
+}

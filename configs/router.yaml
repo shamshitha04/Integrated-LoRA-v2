@@ -1,0 +1,56 @@
+# Milestone 8 (CPU Router & Deterministic Planner) Approved Configuration (v2)
+# Strictly CPU-only (device: cpu, 0 MB GPU VRAM).
+# Classifier and thresholds tuned strictly on template-group-disjoint val.jsonl ONLY.
+
+task: router
+version: v2_diverse_grouped_val
+device: cpu
+seed: 42
+
+embedder:
+  model_id: intfloat/multilingual-e5-small
+  revision: 614241f622f53c4eeff9890bdc4f31cfecc418b3
+  license: mit
+  query_prefix: "query: "
+  max_length: 256
+
+classifier:
+  type: ovr_logreg_a005
+  alpha: 0.05
+  class_weight: balanced
+  artifact_path: adapters/router/classifier.joblib
+
+labels:
+  - fncall
+  - summarize
+  - rewrite
+  - translate
+  - general_chat
+
+deterministic_planner:
+  priority_order:
+    - fncall
+    - summarize
+    - rewrite
+    - translate
+  max_steps: 4
+  fallback_adapter: base  # signals model.disable_adapter()
+
+# Validation-tuned per-label confidence thresholds (template-group-disjoint val, never tuned on test)
+thresholds:
+  fncall: 0.50
+  summarize: 0.35
+  rewrite: 0.55
+  translate: 0.55
+  general_chat: 0.50
+
+general_chat_margin: 0.0
+
+data:
+  train_path: data/router/train.jsonl
+  val_path: data/router/val.jsonl
+  test_path: data/router/test.jsonl
+  split_manifest: configs/splits/router_splits.json
+
+outputs:
+  run_dir: runs/router

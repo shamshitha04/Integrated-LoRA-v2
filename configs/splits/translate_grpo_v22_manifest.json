@@ -1,0 +1,24 @@
+{
+  "task": "translate",
+  "version": "v2.2_grpo",
+  "generated_at_utc": "2026-12-19T11:45:52+00:00",
+  "seed": 42,
+  "source_train_path": "data/v2/translate/train_v21.jsonl",
+  "output_path": "data/v2/translate/grpo_train.jsonl",
+  "sha256": "3996d6b5ac826e12567ed2c5b2d533a43f217e565c61b6e7828474ce06a27d51",
+  "total_prompts": 1920,
+  "by_direction": {
+    "HI->TE": 320,
+    "HI->EN": 320,
+    "EN->TE": 320,
+    "TE->EN": 320,
+    "TE->HI": 320,
+    "EN->HI": 320
+  },
+  "by_corpus": {
+    "bpcc_seed_latest": 1327,
+    "ilci": 593
+  },
+  "short_le8w_count": 480,
+  "digit_count": 571
+}

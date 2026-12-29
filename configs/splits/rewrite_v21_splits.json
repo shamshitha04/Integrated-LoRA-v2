@@ -1,0 +1,41 @@
+{
+  "version": "v2.1",
+  "seed": 42,
+  "train_path": "data/v2/rewrite/train_v21.jsonl",
+  "val_path": "data/v2/rewrite/val_v21.jsonl",
+  "train_total": 45921,
+  "val_total": 4898,
+  "train_by_domain": {
+    "coedit": 15000,
+    "paradetox": 10233,
+    "wiki_auto": 6571,
+    "cochrane": 4690,
+    "wi_locness": 7500,
+    "jfleg_dev": 1927
+  },
+  "train_by_domain_task": {
+    "coedit/gec": 8000,
+    "paradetox/neutralize": 10233,
+    "wiki_auto/simplification": 6571,
+    "coedit/paraphrase": 1000,
+    "coedit/simplification": 4000,
+    "cochrane/simplification": 4690,
+    "wi_locness/gec": 7500,
+    "coedit/coherence": 1000,
+    "jfleg_dev/gec": 1927,
+    "coedit/neutralize": 500,
+    "coedit/clarity": 500
+  },
+  "val_by_domain": {
+    "asset": 1995,
+    "paradetox": 799,
+    "coedit": 1711,
+    "cochrane": 293,
+    "jfleg_val": 100
+  },
+  "decontamination_removed": {
+    "wi_locness:test_jfleg_shingle": 2,
+    "wiki_auto:val_shingle": 18,
+    "wiki_auto:test_asset_shingle": 5
+  }
+}

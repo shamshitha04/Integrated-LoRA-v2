@@ -1,0 +1,55 @@
+# Milestone 6 (`rewrite`) Approved Training Configuration
+# Retains M4-M5 locked cross-adapter LoRA policy (r=16, alpha=32, all 12 language-path linear suffixes).
+
+task: rewrite
+base_model_id: Qwen/Qwen3.5-0.8B
+base_revision: 2fc06364715b967f1860aea9cf38778875588b17
+precision: bfloat16
+enable_thinking: false
+seed: 42
+
+# Locked cross-adapter LoRA policy (consistent with M4 fncall and M5 summarize)
+lora:
+  r: 16
+  lora_alpha: 32
+  lora_dropout: 0.05
+  bias: none
+  target_modules:
+    - q_proj
+    - k_proj
+    - v_proj
+    - o_proj
+    - in_proj_qkv
+    - in_proj_z
+    - in_proj_b
+    - in_proj_a
+    - out_proj
+    - gate_proj
+    - up_proj
+    - down_proj
+
+data:
+  train_path: data/v2/rewrite/train_v21.jsonl
+  val_path: data/v2/rewrite/val_v21.jsonl
+  split_manifest: configs/splits/rewrite_v21_splits.json
+  max_seq_len: 2048
+
+training:
+  epochs: 2
+  micro_batch_size: 4
+  val_batch_size: 4
+  gradient_accumulation_steps: 4
+  gradient_checkpointing: false
+  optimizer: adamw_torch_fused
+  learning_rate: 1.0e-4
+  lr_scheduler: cosine
+  warmup_ratio: 0.05
+  weight_decay: 0.01
+  max_grad_norm: 1.0
+  eval_every_steps: 250
+  log_every_steps: 10
+
+outputs:
+  adapter_dir: adapters/rewrite
+  run_dir: runs/rewrite
+  smoke_run_dir: runs/rewrite_smoke

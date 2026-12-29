@@ -1,0 +1,246 @@
+{
+  "task": "translate",
+  "version": "v2.1",
+  "generated_by": "scripts/data/prep_translate.py",
+  "generated_at_utc": "2026-12-19T10:39:32+00:00",
+  "seed": 42,
+  "output_dir": "data/v2/translate",
+  "prompt_parity_verified": true,
+  "source_repos": {
+    "ai4bharat/BPCC": "5bde309374f21c39e7c3d505f28ae11f58f2a220"
+  },
+  "quarantined_sources": [
+    "wecover/OPUS_WikiMatrix (severe semantic/entity hallucinations past E5 0.90)",
+    "ai4bharat/samanantar & en-pivot (noisy web alignments & broken fragments)",
+    "ai4bharat/BPCC/daily & massive (cultural proper-noun localization swaps)",
+    "ai4bharat/BPCC/wiki (superseded by bpcc-seed-latest; had Maithili rows)"
+  ],
+  "settings": {
+    "train_pairs_per_lang_pair": 8000,
+    "val_pairs_per_lang_pair": 300,
+    "train_quotas": {
+      "bpcc_seed_latest": 6000,
+      "ilci": 2000
+    },
+    "val_quotas": {
+      "bpcc_seed_latest": 225,
+      "ilci": 75
+    },
+    "min_words": 2,
+    "max_words": 100,
+    "min_script_purity_by_lang": {
+      "EN": 0.9,
+      "HI": 0.85,
+      "TE": 0.85
+    },
+    "len_ratio_bounds_by_pair": {
+      "EN<->HI": [
+        0.45,
+        2.25
+      ],
+      "EN<->TE": [
+        0.35,
+        2.85
+      ],
+      "HI<->TE": [
+        0.35,
+        2.85
+      ]
+    },
+    "e5_prefix_mode": "symmetric_query",
+    "e5_gates": {
+      "bpcc_seed_latest:EN<->HI": {
+        "min_sim": 0.875,
+        "min_margin": 0.025,
+        "recip_top1": true
+      },
+      "bpcc_seed_latest:EN<->TE": {
+        "min_sim": 0.855,
+        "min_margin": 0.02,
+        "recip_top1": true
+      },
+      "bpcc_seed_latest:HI<->TE": {
+        "min_sim": 0.925,
+        "min_margin": 0.025,
+        "recip_top1": true
+      },
+      "ilci:EN<->HI": {
+        "min_sim": 0.88,
+        "min_margin": 0.03,
+        "recip_top1": true
+      },
+      "ilci:EN<->TE": {
+        "min_sim": 0.865,
+        "min_margin": 0.025,
+        "recip_top1": true
+      },
+      "ilci:HI<->TE": {
+        "min_sim": 0.93,
+        "min_margin": 0.025,
+        "recip_top1": true
+      }
+    },
+    "e5_snapshot": ".hf_cache/models--intfloat--multilingual-e5-small/snapshots/614241f622f53c4eeff9890bdc4f31cfecc418b3",
+    "both_leg_check_on_3way_hi_te": true,
+    "normalized_digit_multiset_preservation": true,
+    "latin_and_acronym_entity_guard": true,
+    "non_hindi_devanagari_guard": true,
+    "split_before_reverse": true
+  },
+  "files": {
+    "train_v21": "data/v2/translate/train_v21.jsonl",
+    "train_v21_sha256": "76eee8aef9b497f8ec77622350cb8abf3241915f72aaff0e81bfa2baa5a5efdb",
+    "val_v21": "data/v2/translate/val_v21.jsonl",
+    "val_v21_sha256": "0f5ae1ff0412beaf329dfceeff77026a01bb2143ddddd04c5ee87064842bea2e",
+    "frozen_test_benchmarks": [
+      "data/v2/translate/test_in22_gen.jsonl",
+      "data/v2/translate/test_in22_conv.jsonl",
+      "data/v2/translate/test_flores_plus.jsonl"
+    ]
+  },
+  "splits": {
+    "train_v21": {
+      "path": "data/v2/translate/train_v21.jsonl",
+      "total": 48000,
+      "pairs": 24000,
+      "by_direction": {
+        "EN->HI": 8000,
+        "HI->EN": 8000,
+        "EN->TE": 8000,
+        "TE->EN": 8000,
+        "HI->TE": 8000,
+        "TE->HI": 8000
+      },
+      "by_corpus": {
+        "bpcc_seed_latest": 36000,
+        "ilci": 12000
+      },
+      "by_source": {
+        "ai4bharat/BPCC/bpcc-seed-latest": 24000,
+        "ai4bharat/BPCC/bpcc-seed-latest (3-way-human)": 12000,
+        "ai4bharat/BPCC/ilci": 8000,
+        "ai4bharat/BPCC/ilci (3-way-human)": 4000
+      }
+    },
+    "val_v21": {
+      "path": "data/v2/translate/val_v21.jsonl",
+      "total": 1800,
+      "pairs": 900,
+      "by_direction": {
+        "EN->HI": 300,
+        "HI->EN": 300,
+        "EN->TE": 300,
+        "TE->EN": 300,
+        "HI->TE": 300,
+        "TE->HI": 300
+      },
+      "by_corpus": {
+        "bpcc_seed_latest": 1350,
+        "ilci": 450
+      },
+      "by_source": {
+        "ai4bharat/BPCC/bpcc-seed-latest": 900,
+        "ai4bharat/BPCC/bpcc-seed-latest (3-way-human)": 450,
+        "ai4bharat/BPCC/ilci": 300,
+        "ai4bharat/BPCC/ilci (3-way-human)": 150
+      }
+    },
+    "frozen_test": {
+      "in22_gen": 6144,
+      "in22_conv": 9018,
+      "flores_plus": 6072
+    }
+  },
+  "filter_drop_counts": {
+    "bpcc_seed_latest:EN_HI:e5_below_margin": 170,
+    "bpcc_seed_latest:EN_HI:e5_below_sim": 4713,
+    "bpcc_seed_latest:EN_HI:not_recip_top1": 105,
+    "bpcc_seed_latest:EN_TE:e5_below_margin": 362,
+    "bpcc_seed_latest:EN_TE:e5_below_sim": 6143,
+    "bpcc_seed_latest:EN_TE:not_recip_top1": 173,
+    "bpcc_seed_latest:en_hi:benchmark_overlap": 43,
+    "bpcc_seed_latest:en_hi:duplicate": 1383,
+    "bpcc_seed_latest:en_hi:stage1_rejected": 1739,
+    "bpcc_seed_latest:en_te:benchmark_overlap": 28,
+    "bpcc_seed_latest:en_te:duplicate": 1450,
+    "bpcc_seed_latest:en_te:stage1_rejected": 1533,
+    "bpcc_seed_latest:hi_te:direct_hi_te_failed": 2024,
+    "bpcc_seed_latest:hi_te:leg_en_hi_failed": 4101,
+    "bpcc_seed_latest:hi_te:leg_en_te_failed": 2539,
+    "bpcc_seed_latest:hi_te:stage1_direct_rejected": 78,
+    "ilci:EN_HI:e5_below_margin": 1746,
+    "ilci:EN_HI:e5_below_sim": 7866,
+    "ilci:EN_HI:not_recip_top1": 86,
+    "ilci:EN_TE:e5_below_margin": 1857,
+    "ilci:EN_TE:e5_below_sim": 9282,
+    "ilci:EN_TE:not_recip_top1": 109,
+    "ilci:en_hi:benchmark_overlap": 12,
+    "ilci:en_hi:duplicate": 3786,
+    "ilci:en_hi:stage1_rejected": 19681,
+    "ilci:en_te:duplicate": 2818,
+    "ilci:en_te:stage1_rejected": 4956,
+    "ilci:hi_te:direct_hi_te_failed": 790,
+    "ilci:hi_te:leg_en_hi_failed": 6735,
+    "ilci:hi_te:leg_en_te_failed": 4548,
+    "ilci:hi_te:stage1_direct_rejected": 42
+  },
+  "verification": {
+    "prompt_parity": "verified against scripts/prep.py",
+    "pair_id_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "normalized_text_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "benchmark_texts_registered": 10592,
+    "benchmark_8gram_shingles_registered": 114309,
+    "benchmark_exact_overlap": 0,
+    "benchmark_8gram_shingle_overlap": 0,
+    "train_directions": {
+      "EN->HI": 8000,
+      "HI->EN": 8000,
+      "EN->TE": 8000,
+      "TE->EN": 8000,
+      "HI->TE": 8000,
+      "TE->HI": 8000
+    },
+    "val_directions": {
+      "EN->HI": 300,
+      "HI->EN": 300,
+      "EN->TE": 300,
+      "TE->EN": 300,
+      "HI->TE": 300,
+      "TE->HI": 300
+    },
+    "train_by_corpus": {
+      "bpcc_seed_latest": 36000,
+      "ilci": 12000
+    },
+    "val_by_corpus": {
+      "bpcc_seed_latest": 1350,
+      "ilci": 450
+    },
+    "train_length_stats": {
+      "words_min": 2,
+      "words_p10": 8,
+      "words_median": 14.0,
+      "words_p95": 29,
+      "words_max": 91,
+      "rows_with_lt4_words": 250,
+      "rows_with_le8_words": 9542
+    },
+    "val_length_stats": {
+      "words_min": 2,
+      "words_p10": 8,
+      "words_median": 14.0,
+      "words_p95": 28,
+      "words_max": 48,
+      "rows_with_lt4_words": 6,
+      "rows_with_le8_words": 384
+    }
+  }
+}

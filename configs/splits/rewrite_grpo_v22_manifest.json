@@ -1,0 +1,23 @@
+{
+  "version": "v2.2-grpo",
+  "seed": 42,
+  "block_size": 4,
+  "total_blocks": 400,
+  "total_prompts": 1600,
+  "by_task_group": {
+    "simplify": 720,
+    "cochrane": 400,
+    "paradetox": 240,
+    "gec": 240
+  },
+  "by_domain": {
+    "wiki_auto": 625,
+    "coedit": 142,
+    "cochrane": 400,
+    "paradetox": 240,
+    "jfleg_dev": 160,
+    "wi_locness": 33
+  },
+  "cochrane_max_prompt_tokens": 1150,
+  "layout": "Every 4 blocks = 3 pure-short blocks (simplify/gec/paradetox) + 1 pure-cochrane block"
+}

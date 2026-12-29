@@ -1,0 +1,294 @@
+{
+  "bfcl_eval": "2026.3.23",
+  "bfcl_simple_java__base_08b__think_0": {
+    "n": 100,
+    "original": {
+      "text": 25,
+      "type_error:java": 15,
+      "value_error:string": 15,
+      "pass": 23,
+      "capped": 4,
+      "type_error:simple": 14,
+      "value_error:others": 3,
+      "simple_function_checker:missing_required": 1
+    },
+    "raw": {
+      "text": 25,
+      "type_error:simple": 20,
+      "value_error:string": 16,
+      "pass": 31,
+      "capped": 4,
+      "value_error:others": 3,
+      "simple_function_checker:missing_required": 1
+    },
+    "gains": 8,
+    "losses": 0
+  },
+  "bfcl_simple_java__base_08b__think_1": {
+    "n": 100,
+    "original": {
+      "pass": 29,
+      "type_error:java": 19,
+      "text": 12,
+      "value_error:string": 17,
+      "type_error:simple": 17,
+      "capped": 2,
+      "value_error:others": 4
+    },
+    "raw": {
+      "pass": 37,
+      "type_error:simple": 26,
+      "text": 12,
+      "value_error:string": 18,
+      "capped": 2,
+      "value_error:others": 5
+    },
+    "gains": 8,
+    "losses": 0
+  },
+  "bfcl_simple_java__fncall__think_0": {
+    "n": 100,
+    "original": {
+      "pass": 41,
+      "type_error:java": 22,
+      "value_error:string": 13,
+      "type_error:simple": 18,
+      "value_error:others": 5,
+      "simple_function_checker:wrong_count": 1
+    },
+    "raw": {
+      "pass": 50,
+      "type_error:simple": 30,
+      "value_error:string": 13,
+      "value_error:others": 6,
+      "simple_function_checker:wrong_count": 1
+    },
+    "gains": 9,
+    "losses": 0
+  },
+  "bfcl_simple_java__fncall__think_1": {
+    "n": 100,
+    "original": {
+      "capped": 26,
+      "type_error:java": 16,
+      "value_error:string": 14,
+      "simple_function_checker:unexpected_param": 1,
+      "pass": 26,
+      "type_error:simple": 13,
+      "value_error:others": 3,
+      "simple_function_checker:wrong_count": 1
+    },
+    "raw": {
+      "capped": 26,
+      "type_error:simple": 22,
+      "value_error:string": 14,
+      "simple_function_checker:unexpected_param": 1,
+      "pass": 32,
+      "value_error:others": 4,
+      "simple_function_checker:wrong_count": 1
+    },
+    "gains": 6,
+    "losses": 0
+  },
+  "bfcl_simple_java__base_2b__think_0": {
+    "n": 100,
+    "original": {
+      "pass": 24,
+      "type_error:java": 18,
+      "value_error:string": 15,
+      "capped": 15,
+      "text": 12,
+      "type_error:simple": 10,
+      "value_error:others": 5,
+      "simple_function_checker:wrong_func_name": 1
+    },
+    "raw": {
+      "pass": 32,
+      "type_error:simple": 18,
+      "value_error:string": 16,
+      "capped": 15,
+      "text": 12,
+      "value_error:others": 6,
+      "simple_function_checker:wrong_func_name": 1
+    },
+    "gains": 8,
+    "losses": 0
+  },
+  "bfcl_simple_java__base_2b__think_1": {
+    "n": 100,
+    "original": {
+      "pass": 35,
+      "type_error:java": 21,
+      "value_error:string": 14,
+      "text": 6,
+      "capped": 2,
+      "type_error:simple": 16,
+      "value_error:others": 4,
+      "simple_function_checker:wrong_func_name": 1,
+      "simple_function_checker:wrong_count": 1
+    },
+    "raw": {
+      "pass": 45,
+      "type_error:simple": 25,
+      "value_error:string": 14,
+      "text": 6,
+      "capped": 2,
+      "value_error:others": 6,
+      "simple_function_checker:wrong_func_name": 1,
+      "simple_function_checker:wrong_count": 1
+    },
+    "gains": 10,
+    "losses": 0
+  },
+  "bfcl_simple_javascript__base_08b__think_0": {
+    "n": 50,
+    "original": {
+      "type_error:simple": 1,
+      "text": 19,
+      "type_error:js": 16,
+      "pass": 7,
+      "capped": 6,
+      "value_error:string": 1
+    },
+    "raw": {
+      "type_error:simple": 1,
+      "text": 19,
+      "value_error:string": 2,
+      "value_error:list/tuple": 2,
+      "pass": 16,
+      "capped": 6,
+      "value_error:others": 2,
+      "simple_function_checker:missing_optional": 1,
+      "value_error:dict_key": 1
+    },
+    "gains": 9,
+    "losses": 0
+  },
+  "bfcl_simple_javascript__base_08b__think_1": {
+    "n": 50,
+    "original": {
+      "type_error:simple": 3,
+      "pass": 12,
+      "type_error:js": 22,
+      "value_error:string": 3,
+      "text": 9,
+      "capped": 1
+    },
+    "raw": {
+      "type_error:simple": 3,
+      "pass": 23,
+      "value_error:string": 4,
+      "value_error:list/tuple": 1,
+      "text": 9,
+      "value_error:others": 5,
+      "simple_function_checker:missing_optional": 1,
+      "capped": 1,
+      "value_error:dict_key": 2,
+      "simple_function_checker:unexpected_param": 1
+    },
+    "gains": 11,
+    "losses": 0
+  },
+  "bfcl_simple_javascript__fncall__think_0": {
+    "n": 50,
+    "original": {
+      "type_error:simple": 2,
+      "type_error:js": 26,
+      "pass": 18,
+      "value_error:dict_key": 1,
+      "simple_function_checker:wrong_func_name": 1,
+      "value_error:string": 2
+    },
+    "raw": {
+      "type_error:simple": 2,
+      "pass": 34,
+      "value_error:list/tuple": 2,
+      "value_error:dict_key": 1,
+      "value_error:others": 5,
+      "simple_function_checker:missing_optional": 2,
+      "value_error:dict_value": 1,
+      "simple_function_checker:wrong_func_name": 1,
+      "value_error:string": 2
+    },
+    "gains": 16,
+    "losses": 0
+  },
+  "bfcl_simple_javascript__fncall__think_1": {
+    "n": 50,
+    "original": {
+      "type_error:simple": 3,
+      "type_error:js": 18,
+      "capped": 15,
+      "pass": 12,
+      "simple_function_checker:wrong_func_name": 1,
+      "value_error:string": 1
+    },
+    "raw": {
+      "type_error:simple": 3,
+      "pass": 23,
+      "capped": 15,
+      "simple_function_checker:missing_optional": 2,
+      "value_error:list/tuple": 1,
+      "value_error:others": 3,
+      "simple_function_checker:wrong_func_name": 1,
+      "value_error:string": 1,
+      "value_error:dict_key": 1
+    },
+    "gains": 11,
+    "losses": 0
+  },
+  "bfcl_simple_javascript__base_2b__think_0": {
+    "n": 50,
+    "original": {
+      "text": 9,
+      "pass": 10,
+      "type_error:js": 23,
+      "invalid": 2,
+      "value_error:string": 4,
+      "simple_function_checker:wrong_func_name": 1,
+      "capped": 1
+    },
+    "raw": {
+      "text": 9,
+      "pass": 20,
+      "value_error:string": 5,
+      "value_error:list/tuple": 3,
+      "invalid": 2,
+      "value_error:others": 6,
+      "simple_function_checker:missing_optional": 1,
+      "value_error:dict_key": 1,
+      "simple_function_checker:wrong_func_name": 1,
+      "capped": 1,
+      "simple_function_checker:unexpected_param": 1
+    },
+    "gains": 10,
+    "losses": 0
+  },
+  "bfcl_simple_javascript__base_2b__think_1": {
+    "n": 50,
+    "original": {
+      "type_error:simple": 1,
+      "pass": 14,
+      "type_error:js": 26,
+      "invalid": 1,
+      "value_error:string": 2,
+      "text": 5,
+      "simple_function_checker:wrong_func_name": 1
+    },
+    "raw": {
+      "type_error:simple": 1,
+      "pass": 26,
+      "value_error:string": 3,
+      "value_error:list/tuple": 3,
+      "invalid": 1,
+      "value_error:others": 7,
+      "text": 5,
+      "simple_function_checker:missing_optional": 1,
+      "value_error:dict_key": 1,
+      "simple_function_checker:wrong_func_name": 1,
+      "simple_function_checker:unexpected_param": 1
+    },
+    "gains": 12,
+    "losses": 0
+  }
+}

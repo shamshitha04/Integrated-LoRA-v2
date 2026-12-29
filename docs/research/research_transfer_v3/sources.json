@@ -1,0 +1,12 @@
+{
+  "toolace": {
+    "v2_train_parents": 8000,
+    "raw_terminal_text_candidates": 388,
+    "response_over_existing_char_limit": 18
+  },
+  "glaive": {
+    "v2_train_parents": 2120,
+    "raw_terminal_text_candidates": 1199,
+    "response_over_existing_char_limit": 1
+  }
+}
